@@ -1,0 +1,19 @@
+# 备份历史版本 - 不要提交到 git！
+# 太大、历史记录多、不适合 git 版本控制
+versions/202*
+
+# 最新备份软链接
+latest
+
+# 临时文件
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# 敏感配置示例（如果有）
+# *.local
+# *.secret
+
+# 允许提交：最新版本快照（通过 git-sync 命令生成）
+!versions/latest-snapshot/

@@ -1,0 +1,17 @@
+[Groups/0]
+# Group Name
+Name=Default
+# Layout
+Default Layout=us
+# Default Input Method
+DefaultIM=qingjian
+
+[Groups/0/Items/0]
+# Name
+Name=qingjian
+# Layout
+# Layout=
+
+[GroupOrder]
+0=Default
+
