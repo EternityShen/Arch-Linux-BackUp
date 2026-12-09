@@ -62,6 +62,16 @@ cd ~/Work/backup-config
 # 恢复指定版本软件包
 ./backup.sh packages-restore-version 20261209_152121
 
+# ===== Git 同步（一键上传）=====
+# 生成 git 快照（合并最新配置 + 最新软件包，自动排除敏感文件）
+./backup.sh git-sync
+
+# 一键：生成快照 + 提交 + 推送到远程仓库
+./backup.sh git-push
+
+# 自定义提交信息
+./backup.sh git-push "feat: update nvim config"
+
 # ===== 通用 =====
 # 清理旧版本（保留最近 5 个）
 ./backup.sh clean -k 5
@@ -121,39 +131,61 @@ cd ~/Work/backup-config
 
 # 每周清理旧版本，保留最近 10 个
 0 5 * * 0 /home/shen/Work/backup-config/backup.sh clean -k 10
+
+# 每周一键同步推送到 git（周一凌晨 6 点）
+0 6 * * 1 /home/shen/Work/backup-config/backup.sh git-push "chore: weekly sync $(date +\%Y-\%m-\%d)"
 ```
 
 ## Git 同步工作流（推荐）
 
-将 **最新版本快照** 提交到 git 仓库，实现配置的版本控制和跨机器同步：
+将 **最新版本快照** 提交到 git 仓库，实现配置的版本控制和跨机器同步。
 
+### 简化版（推荐，一键完成）
 ```bash
 # 1. 日常备份（本地保留完整历史）
 ./backup.sh backup
 ./backup.sh packages-backup
 
-# 2. 生成 git 友好的快照（合并最新配置 + 最新软件包，自动排除敏感文件）
+# 2. 一键：生成快照 + 提交 + 推送
+./backup.sh git-push
+
+# 或自定义提交信息
+./backup.sh git-push "feat: update nvim config"
+```
+
+### 手动版（需要自定义提交流程）
+```bash
+# 1. 日常备份
+./backup.sh backup
+./backup.sh packages-backup
+
+# 2. 生成 git 友好的快照
 ./backup.sh git-sync
 
-# 3. 提交到 git
+# 3. 手动提交
 cd ~/Work/backup-config
 git add versions/latest-snapshot/ .gitignore backup.sh README.md
 git commit -m "chore: sync config snapshot $(date +%Y-%m-%d)"
 git push
+```
 
-# 4. 跨机器同步：在新机器上 clone 仓库，直接用 latest-snapshot 恢复
+### 跨机器同步：新机器恢复
+```bash
+# 1. Clone 仓库（自动获取 latest-snapshot）
 git clone <your-repo> ~/Work/backup-config
 cd ~/Work/backup-config
-# 直接使用 latest-snapshot 恢复（或手动复制）
-cp -r versions/latest-snapshot/.config/* ~/.config/
-cp versions/latest-snapshot/.bashrc ~/
-# ... 或用脚本恢复
+
+# 2. 直接用脚本恢复（从 latest-snapshot）
+# 注意：需要先初始化脚本
+chmod +x backup.sh
+./backup.sh restore
+./backup.sh packages-restore
 ```
 
 > **注意**：
 > - `versions/202*` (历史版本) **不进 git**，建议用云盘/NAS/rclone 同步
 > - `versions/latest-snapshot/` **进 git**，作为"最新已知良好配置"
-> - 敏感文件（`.ssh/known_hosts`, `.gitconfig`, SSH 私钥等）已自动排除
+> - 敏感文件（`.ssh/known_hosts`, `.ssh/id_*`, `.gitconfig`, `.config/gh/hosts.yml` 等）已自动排除
 
 ## 重装系统后恢复
 
