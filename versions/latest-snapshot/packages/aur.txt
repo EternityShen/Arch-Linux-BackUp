@@ -1,5 +1,6 @@
 android-studio
 android-studio-beta
+babry-bin
 breezex-cursor-theme
 cc-switch-bin
 dracula-gtk-theme-full
@@ -11,9 +12,7 @@ fcitx5-qingjian-git
 fcitx5-qingjian-git-debug
 fcitx5-themes-macos-git
 linkandroid-bin
-linuxqq
 llama.cpp-cuda-aidock-bin
-microsoft-edge-beta-bin
 ninfer-git-debug
 opencode-desktop-bin
 openidea-bin
@@ -22,5 +21,4 @@ rustrover-jre
 telegram-desktop-bin
 telegram-desktop-bin-debug
 ttf-comic-sans
-wechat
-wechat-bin
+visual-studio-code-bin

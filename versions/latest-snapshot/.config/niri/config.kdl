@@ -310,7 +310,7 @@ spawn-at-startup "clipboard-sync" "--run-forked"
 spawn-sh-at-startup "noctalia"
 spawn-sh-at-startup "qingjian-linux-server"
 spawn-sh-at-startup "awww-daemon -n overview"
-spawn-sh-at-startup "sleep 3 && awww img ~/Pictures/Paper/1.png -n overview"
+spawn-sh-at-startup "sleep 3 && awww img ~/Pictures/Paper/background.webp -n overview"
 
 //spawn-sh-at-startup "/home/sheneternity/Key_Map/keyboard_mapper"
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -566,8 +566,8 @@ binds {
 
     // Alternative commands that move across workspaces when reaching
     // the first or last window in a column.
-    // Mod+J     { focus-window-or-workspace-down; }
-    // Mod+K     { focus-window-or-workspace-up; }
+    Mod+J     { focus-workspace-down; }
+    Mod+K     { focus-workspace-up; }
     // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
     // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
 

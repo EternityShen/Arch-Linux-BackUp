@@ -1,0 +1,2 @@
+com.qq.QQ
+com.tencent.WeChat

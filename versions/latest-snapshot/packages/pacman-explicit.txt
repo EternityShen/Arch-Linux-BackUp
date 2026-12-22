@@ -4,8 +4,10 @@ android-studio-beta
 android-tools
 archlinuxcn-keyring
 awww
+babry-bin
 base
 base-devel
+bazaar
 bc
 bluez
 bluez-utils
@@ -25,7 +27,6 @@ dracula-icons-theme
 dsh-desktop-linux-bin
 dux-gop
 echo-music-bin
-echo-music-bin-debug
 efibootmgr
 fakeroot
 fastfetch
@@ -36,6 +37,8 @@ fcitx5-themes-macos-git
 fd
 firefox
 fish
+flatpak
+flatseal
 fuzzel
 fzf
 github-cli
@@ -51,6 +54,7 @@ hwloc
 imagemagick
 inotify-tools
 iwd
+kdenlive
 kitty
 lazygit
 libcanberra
@@ -61,11 +65,9 @@ linux-firmware
 linux-headers
 linux-zen
 linux-zen-headers
-linuxqq
 llama.cpp-cuda-aidock-bin
 lsp-plugins-gst
 luarocks
-microsoft-edge-beta-bin
 mkinitcpio
 mpv
 nautilus
@@ -92,12 +94,14 @@ pipewire
 pipewire-alsa
 pipewire-jack
 pipewire-pulse
+pnpm
 qt5-wayland
 qt6-5compat
 qt6-multimedia
 qt6-multimedia-ffmpeg
 qt6-svg
 qt6-wayland
+reflector
 rust-analyzer
 rustrover
 rustrover-jre
@@ -105,6 +109,7 @@ scrcpy
 sddm
 sof-firmware
 speech-dispatcher
+steam
 sudo
 sympol
 telegram-desktop-bin
@@ -117,7 +122,8 @@ tuned
 tuned-ppd
 ufw
 unzip
-wechat
+visual-studio-code-bin
+warehouse
 wget
 wireplumber
 wl-clipboard
